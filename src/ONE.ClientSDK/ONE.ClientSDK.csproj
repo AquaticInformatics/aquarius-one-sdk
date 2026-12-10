@@ -18,14 +18,14 @@
 	<Product>Aquarius.$(AssemblyName)</Product>
 	<DebugType>embedded</DebugType>
  </PropertyGroup>
-
+ 
   <ItemGroup>
 	<!--The tests build OneApiHelper through its internal constructor-->
 	<InternalsVisibleTo Include="ONE.ClientSDK.Tests" />
   </ItemGroup>
 
   <ItemGroup>
-	<PackageReference Include="Aquarius.ONE.Models.CSharp" Version="7.24.0" />
+	<PackageReference Include="Aquarius.ONE.Models.CSharp" Version="7.45.0" />
 	<PackageReference Include="Aquarius.ONE.Shared.Helpers" Version="2.4.0" />
 	<PackageReference Include="Aquarius.ONE.Shared.Time" Version="1.7.0" />
 	<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
