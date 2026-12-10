@@ -456,7 +456,19 @@ namespace ONE.ClientSDK.Enterprise.Core
 			return apiResponse != null && apiResponse.StatusCode.IsSuccessStatusCode();
 		}
 
-		private async Task<ApiResponse> ExecuteRequest(string callingMethod, HttpMethod httpMethod, string endpoint, CancellationToken cancellation, object content = null)
+        // **************************** Insights Events Method **************************************
+        public async Task<bool> PostInsightsEventsAsync(InsightsEvents insightsEvents, CancellationToken cancellation = default)
+        {
+            var endpoint = $"enterprise/core/v1/insights?requestId={Guid.NewGuid()}";
+
+            var apiResponse = await ExecuteRequest("PostInsightsEventsAsync", HttpMethod.Post, endpoint, cancellation, insightsEvents).ConfigureAwait(_continueOnCapturedContext);
+
+            return apiResponse != null && apiResponse.StatusCode.IsSuccessStatusCode();
+        }
+
+        // ******************************************************************************************
+
+        private async Task<ApiResponse> ExecuteRequest(string callingMethod, HttpMethod httpMethod, string endpoint, CancellationToken cancellation, object content = null)
 		{
 			try
 			{
