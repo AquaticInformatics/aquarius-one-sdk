@@ -235,7 +235,36 @@ namespace ONE.ClientSDK.Common.Configuration
 			return apiResponse?.Content?.ConfigurationNotes?.Items.FirstOrDefault();
 		}
 
-		private async Task<ApiResponse> ExecuteRequest(string callingMethod, HttpMethod httpMethod, string endpoint, CancellationToken cancellation, object content = null)
+        public async Task<string> UploadFileAsync(string fileName, bool overwrite = false, CancellationToken cancellation = default)
+        {
+            string endpoint = $"common/configuration/v2/files/upload?fileName={fileName}&overwrite={overwrite}";
+
+            var apiResponse = await ExecuteRequest("UploadFileAsync", HttpMethod.Post, endpoint, cancellation).ConfigureAwait(_continueOnCapturedContext);
+
+            var uri = apiResponse.Content.KeyValues.Items.First().Value;
+            return uri;
+        }
+
+        public async Task<string> DownloadFileAsync(string fileName, CancellationToken cancellation = default)
+        {
+            string endpoint = $"common/configuration/v2/files/download?fileName={fileName}";
+
+            var apiResponse = await ExecuteRequest("DownloadFileAsync", HttpMethod.Get, endpoint, cancellation).ConfigureAwait(_continueOnCapturedContext);
+
+            var uri = apiResponse.Content.KeyValues.Items.First().Value;
+            return uri;
+        }
+
+        public async Task<bool> DeleteFileAsync(string fileName, CancellationToken cancellation = default)
+        {
+            string endpoint = $"common/configuration/v2/files/delete?fileName={fileName}";
+
+            var apiResponse = await ExecuteRequest("DeleteFileAsync", HttpMethod.Delete, endpoint, cancellation).ConfigureAwait(_continueOnCapturedContext);
+
+            return apiResponse.StatusCode.IsSuccessStatusCode();
+        }
+
+        private async Task<ApiResponse> ExecuteRequest(string callingMethod, HttpMethod httpMethod, string endpoint, CancellationToken cancellation, object content = null)
 		{
 			try
 			{
