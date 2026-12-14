@@ -241,8 +241,7 @@ namespace ONE.ClientSDK.Common.Configuration
 
             var apiResponse = await ExecuteRequest("UploadFileAsync", HttpMethod.Post, endpoint, cancellation).ConfigureAwait(_continueOnCapturedContext);
 
-            var uri = apiResponse.Content.KeyValues.Items.First().Value;
-            return uri;
+            return apiResponse?.Content?.KeyValues?.Items.FirstOrDefault()?.Value ?? String.Empty;
         }
 
         public async Task<string> DownloadFileAsync(string fileName, CancellationToken cancellation = default)
@@ -251,8 +250,7 @@ namespace ONE.ClientSDK.Common.Configuration
 
             var apiResponse = await ExecuteRequest("DownloadFileAsync", HttpMethod.Get, endpoint, cancellation).ConfigureAwait(_continueOnCapturedContext);
 
-            var uri = apiResponse.Content.KeyValues.Items.First().Value;
-            return uri;
+            return apiResponse?.Content?.KeyValues?.Items.FirstOrDefault()?.Value ?? String.Empty;
         }
 
         public async Task<bool> DeleteFileAsync(string fileName, CancellationToken cancellation = default)
@@ -261,7 +259,7 @@ namespace ONE.ClientSDK.Common.Configuration
 
             var apiResponse = await ExecuteRequest("DeleteFileAsync", HttpMethod.Delete, endpoint, cancellation).ConfigureAwait(_continueOnCapturedContext);
 
-            return apiResponse.StatusCode.IsSuccessStatusCode();
+            return apiResponse != null && apiResponse.StatusCode.IsSuccessStatusCode();
         }
 
         private async Task<ApiResponse> ExecuteRequest(string callingMethod, HttpMethod httpMethod, string endpoint, CancellationToken cancellation, object content = null)
