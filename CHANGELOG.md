@@ -1,6 +1,13 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## Version 19.2.0 - 2026-12-11
+### Added
+- Added CoreApi.PostInsightsAsync to post Insights Events in JSON or Protobuf body to enterprise/core/v1/Insights with the current ONE token
+- Added ConfigurationApi.UploadFileAsync to upload a file to Data Lake returning url of the uploaded file
+- Added ConfigurationApi.DownloadFileAsync to download a file from Data Lake returning url of the file to download
+- Added ConfigurationApi.DeleteFileAsync to delete a file from Data Lake returning url of the file to delete
+
 ## Version 19.1.1 - 2026-05-29
 ### Updated
 - Updated CSharp dependency
